@@ -8,7 +8,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from util import load_public_key, verify_artifact_signature
+from rekor_monitor.util import load_public_key, verify_artifact_signature
 
 
 def signature_and_certificate(entry):

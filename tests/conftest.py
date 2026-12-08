@@ -72,7 +72,7 @@ def block_network(monkeypatch):
 @pytest.fixture
 def fake_rekor(monkeypatch, entry_response, latest_checkpoint, consistency_proof):
     """Replace Rekor requests with recorded responses."""
-    import main
+    from rekor_monitor import main
 
     def fake_get(url, params=None, timeout=None):
         if url.endswith("/log/entries"):

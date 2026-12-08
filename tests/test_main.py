@@ -6,7 +6,7 @@ import sys
 import pytest
 from cryptography.exceptions import InvalidSignature
 
-import main
+from rekor_monitor import main
 
 
 def test_get_log_entry(fake_rekor, entry, capsys):
