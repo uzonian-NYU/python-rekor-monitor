@@ -12,7 +12,14 @@ Built for NYU CS-GY 9223 Software Supply Chain Security.
 - **Inclusion:** checks the Merkle proof showing that an entry belongs to the log.
 - **Consistency:** checks that the log grew consistently between two checkpoints.
 
-## Installation
+## Install from PyPI
+
+```bash
+pip install python-rekor-monitor-ua340
+rekor-monitor --help
+```
+
+## Installation (from source)
 
 Requires Python 3.10 or newer and [Poetry](https://python-poetry.org/).
 
@@ -27,7 +34,7 @@ poetry install
 Verify the Assignment 1 artifact:
 
 ```bash
-poetry run python main.py --inclusion 3082335568 --artifact artifact.md
+poetry run rekor-monitor --inclusion 3082335568 --artifact artifact.md
 ```
 
 Expected output:
@@ -40,13 +47,13 @@ Offline root hash calculation for inclusion verified.
 Fetch the latest checkpoint:
 
 ```bash
-poetry run python main.py -c
+poetry run rekor-monitor -c
 ```
 
 Verify consistency using a previously saved checkpoint:
 
 ```bash
-poetry run python main.py --consistency \
+poetry run rekor-monitor --consistency \
   --tree-id <treeID> \
   --tree-size <treeSize> \
   --root-hash <rootHash>
@@ -59,9 +66,9 @@ checkpoint files.
 
 | Path | Purpose |
 | --- | --- |
-| `main.py` | Command-line interface and Rekor API requests |
-| `util.py` | Certificate/key loading and signature verification |
-| `merkle_proof.py` | Merkle inclusion and consistency calculations |
+| `rekor_monitor/main.py` | Command-line interface and Rekor API requests |
+| `rekor_monitor/util.py` | Certificate/key loading and signature verification |
+| `rekor_monitor/merkle_proof.py` | Merkle inclusion and consistency calculations |
 | `artifact.md`, `artifact.bundle` | Original signed Assignment 1 artifact and bundle |
 | `tests/` | Offline automated tests |
 | `tests/fixtures/` | Recorded Rekor responses |
@@ -76,7 +83,7 @@ poetry install
 poetry run pre-commit install
 poetry run ruff format .
 poetry run ruff check .
-poetry run mypy main.py merkle_proof.py util.py
+poetry run mypy rekor_monitor
 poetry run bandit -c pyproject.toml -r .
 poetry run pytest
 ```
