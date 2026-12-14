@@ -1,6 +1,6 @@
 [project]
 name = "python-rekor-monitor-ua340"
-version = "0.1.0"
+version = "0.1.1"
 description = "Verify inclusion and consistency of entries in the Sigstore Rekor transparency log"
 authors = [{ name = "Uzoma Acholonu", email = "ua340@nyu.edu" }]
 readme = "README.md"

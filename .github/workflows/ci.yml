@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-validate-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code (full history for TruffleHog)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Formatting check (ruff format)
+        run: poetry run ruff format --check .
+
+      - name: Lint check (ruff)
+        run: poetry run ruff check .
+
+      - name: Type check (mypy)
+        run: poetry run mypy rekor_monitor
+
+      - name: SAST (bandit)
+        run: poetry run bandit -c pyproject.toml -r .
+
+      - name: Secret scanning (TruffleHog)
+        uses: trufflesecurity/trufflehog@v3.100.1
+        with:
+          extra_args: --results=verified,unknown
+
+      - name: Tests and coverage (pytest)
+        run: >
+          poetry run pytest
+          --cov=rekor_monitor
+          --cov-report=term-missing
+          --cov-report=xml:coverage.xml
+          --cov-fail-under=75
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: coverage.xml
+          if-no-files-found: ignore
