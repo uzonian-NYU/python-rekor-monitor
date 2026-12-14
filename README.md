@@ -1,5 +1,9 @@
 # python-rekor-monitor
 
+[![CI](https://github.com/uzonian-NYU/python-rekor-monitor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/uzonian-NYU/python-rekor-monitor/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/uzonian-NYU/python-rekor-monitor/badge)](https://scorecard.dev/viewer/?uri=github.com/uzonian-NYU/python-rekor-monitor)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18181/badge)](https://www.bestpractices.dev/projects/18181)
+
 A Python command-line tool for checking entries in the
 [Sigstore Rekor transparency log](https://docs.sigstore.dev/logging/overview/).
 
